@@ -1,0 +1,46 @@
+﻿<Window x:Class="szyfrCezara4ppi.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:szyfrCezara4ppi"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="500" Width="800">
+    <Grid Background="CadetBlue" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="20">
+            <Label Content="Podaj wartość klucza" 
+                   Foreground="AntiqueWhite" 
+                   Padding="10"
+                   FontSize="20"/>
+            <TextBox x:Name="klucztxt" Width="50"/>
+            <Label Content="Podaj tekst" 
+                   Foreground="AntiqueWhite" 
+                   Padding="10"
+                   FontSize="20"
+                   />
+            <TextBox x:Name="tekstjawnytxt" 
+                     AcceptsReturn="True" 
+                     Height="400" 
+                     TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <Button  Background="LightBlue" Click="szyfruj_Click">Zaszyfruj</Button>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Margin="20">
+            <Label Content="Tekst zaszyfrowany" 
+                   Foreground="AntiqueWhite" 
+                    Padding="10"
+                    FontSize="20"/>
+            <Border BorderBrush="AntiqueWhite" BorderThickness="2" CornerRadius="20">
+                <TextBlock Height="300" x:Name="szyfrogram" Padding="15"/>
+            </Border>
+            <Button  Background="LightBlue" Width="150" Margin="10">Zapisz do pliku</Button>
+        </StackPanel>
+
+    </Grid>
+</Window>
